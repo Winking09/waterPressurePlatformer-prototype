@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 23d11b996f09a41f48070b5b8850a008
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - mouseImg: {fileID: 4096978419355070089, guid: bab3e1499c76e448f95017955fb007fc, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
