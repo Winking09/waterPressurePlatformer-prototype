@@ -6,8 +6,8 @@ public class PressureGunRotateOnY : MonoBehaviour
     {
         get
         {
-            if (transform.eulerAngles.z > 90 && transform.eulerAngles.z < 270)
-            {
+            if (transform.eulerAngles.z > 90 && transform.eulerAngles.z < 270) // if inbetween 90 and 270 degrees
+            {//rotate
                 return true;
             }
             else

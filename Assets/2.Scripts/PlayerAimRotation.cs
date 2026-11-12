@@ -1,13 +1,15 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
-public class TestTriangleRotate : MonoBehaviour
+public class PlayerAimRotation : MonoBehaviour
 {
+    [HideInInspector]
     public Vector3 mouseCoord = Vector2.zero;
     //public GameObject mouseImg;
     public GameObject heldTool;
+    [SerializeField] private float spaceBetweenCrosshair = 3;
+    [Header("Aiming options")]
     public bool aimAtMouse;
     public bool invertRadius = false;
-    [SerializeField] private float spaceBetweenCrosshair = 3;
     private Camera cam;
     private float angleForSight; 
     private Vector3 targetPos;
