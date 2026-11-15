@@ -57,18 +57,22 @@ public class PlayerAimRotation : MonoBehaviour
     private void ConvertAngleToPlayer()
     {
         float _angleRad;
-        if (invertRadius)// inverts the selection of the radius
-        {
-            _angleRad = (angleForSight + 90) * Mathf.Deg2Rad;
-        }
-        else
-        {
-            _angleRad = (angleForSight - 90) * Mathf.Deg2Rad;
-        }
+
+        _angleRad = (angleForSight + 90) * Mathf.Deg2Rad;
+
         Vector2 radShootPos = new(Mathf.Cos(_angleRad), Mathf.Sin(_angleRad));
         targetPos = gameObject.transform.position + (Vector3)(radShootPos * spaceBetweenCrosshair);
         //Debug.Log($"radShootPos = {radShootPos} ");
-        Quaternion rotationForTool = Quaternion.AngleAxis(angleForSight + 90, Vector3.forward);//used to rotate the gun
+        Quaternion rotationForTool;
+        if (!invertRadius)
+        {
+            rotationForTool = Quaternion.AngleAxis(angleForSight + 90, Vector3.forward);//used to rotate the gun
+            
+        }
+        else
+        {
+            rotationForTool = Quaternion.AngleAxis(angleForSight - 90, Vector3.forward);//used to rotate the gun
+        }
         heldTool.transform.rotation = rotationForTool;
     }
 
@@ -82,6 +86,5 @@ public class PlayerAimRotation : MonoBehaviour
         }
         ConvertAngleToPlayer();
         //Debug.Log($"mousecoord = {mouseCoord} ");
-        Debug.DrawLine(transform.position, targetPos, Color.red, Time.deltaTime);
     }
 }

@@ -7,74 +7,96 @@ public class PressureGunShootingHandler : MonoBehaviour
     private InputAction holdAction;
     [Header("References")]
     [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private ParticleSystem waterEffect;
     [SerializeField] private GameObject PressureGun;
     [SerializeField] private GameObject nuzzle;
     [Header("Related to the scripts actions")]
-    [SerializeField] private GameObject boolet;
     [SerializeField] private float flowRate = 0.2f;
-    [SerializeField] private float timeTillDestruction = 0.2f;
     [SerializeField] private float waterForce;
     [SerializeField] private float recoil;
-    private bool canSpray = false;
-    private Quaternion Aim
-    {
-        get
-        {
-            return nuzzle.transform.rotation; // the point where it sprays water from
-        }
-    }
-    private Vector3 PointToShoot
-    {
-        get
-        {
-            return gameObject.GetComponent<PlayerAimRotation>().PubTarPos;
-        }
-    }
+    [Header("Visual recoil related")]
+    [SerializeField] private float visualGunRecoil = 0.3f; // gun kickback in local units
+    [SerializeField] private float recoilSmoothTime = 0.08f; // lower for snappier kickback
+    private Vector3 originalLocalPos;
+    private float currentRecoilOffset = 0f;
+    private float currentVelo = 0f; // velocity tracker for MathF.SmoothDamp
+    /*--------------------------*/
+    [HideInInspector]
+    public bool canSpray = false;
+    private bool spraying = false;
     private void Awake()
     {
+        SetupSystems();
+    }
+    private void SetupSystems()
+    {
+        originalLocalPos = PressureGun.transform.localPosition;
+        waterEffect.Stop();
         holdAction =  InputSystem.actions.FindAction("Attack");
         if(playerMovement == null)
         {
             playerMovement = gameObject.GetComponent<PlayerMovement>();
         }
         StartCoroutine(nameof(SprayWater)); // kickstart the loop
+        
     }
     void OnEnable()
     {
+        holdAction.started += StartedAttack; // add holdaction to the respective func
         holdAction.performed += HoldingAttack; // add holdaction to the respective func
         holdAction.canceled += ReleaseAttack; // add holdaction to the respective func
     }
     void OnDisable()
     {
+        holdAction.started -= StartedAttack; // remove holdaction to the respective func 
         holdAction.performed -= HoldingAttack; // remove holdaction to the respective func 
         holdAction.canceled -= ReleaseAttack; // remove holdaction to the respective func 
         canSpray = false;
+        waterEffect.Stop();
+    }
+    private void StartedAttack(InputAction.CallbackContext _inCalCon)
+    {
+        //waterEffect.Clear();
     }
     private void HoldingAttack(InputAction.CallbackContext _inCalCon)
     {
-        if (!canSpray)
+        /*if (!spraying)
         {
             Invoke(nameof(KickstartSprayWater), 0.02f); // kickstart the Coroutine when starting to hold the wash
-        }
-        canSpray = true;
+        }*/
+        spraying = true;
     }
     private void ReleaseAttack(InputAction.CallbackContext _inCalCon)
     {
-        StopCoroutine(nameof(SprayWater));
-        canSpray = false;
+        //StopCoroutine(nameof(SprayWater));
+        spraying = false;
     }
-    private void KickstartSprayWater()
+    private void Update()
     {
-        StartCoroutine(nameof(SprayWater));
+        // calculate offset. push back when spraying, none when resting
+        float targetOffset = spraying ? visualGunRecoil : 0f;
+
+        //smooth damp towards offset
+        currentRecoilOffset = Mathf.SmoothDamp(currentRecoilOffset, targetOffset, ref currentVelo, recoilSmoothTime);
+
+        //apply the offset in opposite dir of nozzle aim
+        Vector3 recoilDirection = PressureGun.transform.localRotation * Vector3.right;
+        PressureGun.transform.localPosition = originalLocalPos + (recoilDirection * currentRecoilOffset);
     }
     private IEnumerator SprayWater()
     {
-        while(canSpray)
+        Debug.Log("Entered SprayWater IEnumerator");
+        while(true)
         {
-            GameObject _bO = Instantiate(boolet, nuzzle.transform.position, Aim); // spawn gameobject
-            _bO.GetComponent<Rigidbody2D>().AddForce(_bO.transform.up * waterForce, ForceMode2D.Impulse);
-            ApplyForce();
-            Destroy(_bO, timeTillDestruction); // could change to make it destroy on impact
+            if (spraying)
+            {
+                waterEffect.Play();
+                ApplyForce();
+            }
+            else
+            {
+                waterEffect.Stop();
+            }
             yield return Awaitable.WaitForSecondsAsync(flowRate); // Change to get more water
         }
     }
@@ -95,18 +117,5 @@ public class PressureGunShootingHandler : MonoBehaviour
             Vector2 knockback = -nuzzle.transform.up * (recoil / 2f);
             playerMovement.AddRecoil(knockback);
         }
-        /*if (PressureGun.transform.eulerAngles.z > 45 && PressureGun.transform.eulerAngles.z < 135) // if it points downwards
-        {
-            //Debug.Log("Pointing down");
-            gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.up * recoil;
-            gameObject.GetComponent<Rigidbody2D>().AddForce(PointToShoot * -recoil/16);
-            // half of the recoil when down
-        }
-        else
-        {
-            //Debug.Log("!Pointing down");
-            gameObject.GetComponent<Rigidbody2D>().AddForce(PointToShoot * -recoil/4,ForceMode2D.Impulse);
-            // a half-quarter of the recoil when not down
-        }*/
     }
 }

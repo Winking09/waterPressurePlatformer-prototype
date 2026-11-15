@@ -2,6 +2,7 @@ using UnityEngine.InputSystem;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Collider2D))]
 public class PlayerMovement : MonoBehaviour
 {
     private static readonly int FallingHash = Animator.StringToHash("Falling");
@@ -42,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     public void OnJump()
     {
         animator.SetTrigger(JumpHash);
+        Jump();
     }
     public void Jump()
     {
@@ -71,7 +73,7 @@ public class PlayerMovement : MonoBehaviour
         _rB2d.linearVelocity = new Vector2(totalX, _rB2d.linearVelocity.y);
 
         //decay for horizontal recoil, floaty in air, but more friction on ground
-        float decayRate = CurrentlyFalling ? airDrag : groundFriction;
+        float decayRate = CurrentlyFalling ? airDrag : groundFriction; //compact if/else statement
         externalVelocity.x = Mathf.MoveTowards(externalVelocity.x, 0, decayRate * Time.deltaTime);
 
         animator.SetBool(FallingHash, CurrentlyFalling);
@@ -84,7 +86,7 @@ public class PlayerMovement : MonoBehaviour
 
         _rB2d.linearVelocityX = moveInput.x * moveSpeed;
         animator.SetBool(FallingHash, CurrentlyFalling);
-        Debug.Log(CurrentlyFalling);
+        //Debug.Log(CurrentlyFalling);
         if (moveInput == Vector2.zero) // for animator
         {
             animator.SetBool(WalkingHash, false);
@@ -98,14 +100,7 @@ public class PlayerMovement : MonoBehaviour
     private void CheckGroundWithRay()
     {
         Vector2 boxSize = new Vector2(_col.bounds.size.x * 0.9f, _col.bounds.size.y);
-        RaycastHit2D hit = Physics2D.BoxCast(
-            _col.bounds.center,
-            boxSize,
-            0f,
-            Vector2.down,
-            extraHeight,
-            groundLayer
-        );
+        RaycastHit2D hit = Physics2D.BoxCast(_col.bounds.center, boxSize, 0f, Vector2.down, extraHeight, groundLayer);
 
         CurrentlyFalling = hit.collider == null;
     }

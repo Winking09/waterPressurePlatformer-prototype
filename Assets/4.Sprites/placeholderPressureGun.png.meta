@@ -116,12 +116,12 @@ TextureImporter:
       name: GWLA1V002-3_grande_0
       rect:
         serializedVersion: 2
-        x: 30
+        x: 29
         y: 210
         width: 540
         height: 144
       alignment: 9
-      pivot: {x: 0.8717076, y: 0.7864787}
+      pivot: {x: 0.8635425, y: 0.8109739}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
