@@ -17,7 +17,13 @@ public class PressureGunShootingHandler : MonoBehaviour
     [Header("Visual recoil related")]
     [SerializeField] private float visualGunRecoil = 0.3f; // gun kickback in local units
     [SerializeField] private float recoilSmoothTime = 0.08f; // lower for snappier kickback
-    private Vector3 originalLocalPos;
+    private Vector3 OriginalLocalPos
+    {
+        get
+        {
+            return PressureGun.transform.localPosition;
+        }
+    }
     private float currentRecoilOffset = 0f;
     private float currentVelo = 0f; // velocity tracker for MathF.SmoothDamp
     /*--------------------------*/
@@ -30,7 +36,6 @@ public class PressureGunShootingHandler : MonoBehaviour
     }
     private void SetupSystems()
     {
-        originalLocalPos = PressureGun.transform.localPosition;
         waterEffect.Stop();
         holdAction =  InputSystem.actions.FindAction("Attack");
         if(playerMovement == null)
@@ -71,7 +76,7 @@ public class PressureGunShootingHandler : MonoBehaviour
         //StopCoroutine(nameof(SprayWater));
         spraying = false;
     }
-    private void Update()
+    private void LateUpdate()
     {
         // calculate offset. push back when spraying, none when resting
         float targetOffset = spraying ? visualGunRecoil : 0f;
@@ -81,11 +86,11 @@ public class PressureGunShootingHandler : MonoBehaviour
 
         //apply the offset in opposite dir of nozzle aim
         Vector3 recoilDirection = PressureGun.transform.localRotation * Vector3.right;
-        PressureGun.transform.localPosition = originalLocalPos + (recoilDirection * currentRecoilOffset);
+        PressureGun.transform.localPosition = OriginalLocalPos + (recoilDirection * currentRecoilOffset);
     }
     private IEnumerator SprayWater()
     {
-        Debug.Log("Entered SprayWater IEnumerator");
+        //Debug.Log("Entered SprayWater IEnumerator");
         while(true)
         {
             if (spraying)
