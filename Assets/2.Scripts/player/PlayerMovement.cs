@@ -1,13 +1,16 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
-
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
+[RequireComponent(typeof(Animator))]
 public class PlayerMovement : MonoBehaviour
 {
+    /*---- Animator referencess ----*/
+    private static readonly int BackwardsHash = Animator.StringToHash("Backwards");
     private static readonly int FallingHash = Animator.StringToHash("Falling");
     private static readonly int WalkingHash = Animator.StringToHash("Walking");
     private static readonly int JumpHash = Animator.StringToHash("Jump");
+    /*-------------------*/
     private Vector2 moveInput = Vector2.zero;
     [Header("Recoil & Momentum")]
     [SerializeField] private float groundFriction = 25f;
@@ -47,12 +50,12 @@ public class PlayerMovement : MonoBehaviour
     }
     public void Jump()
     {
-        Debug.Log("JUMPER MF");
-        //var mass = _rB2d.mass;
-        _rB2d.linearVelocityY = 0;
-        _rB2d.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-        CurrentlyFalling = true;
-        //rB2d.mass = mass;
+        if (!CurrentlyFalling)
+        {
+            SoundManager.Instance.PlaySound3D("Jump" ,transform.position);
+            _rB2d.linearVelocityY = 0;
+            _rB2d.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        }
     }
     public void AddRecoil(Vector2 recoilForce)
     {
@@ -61,11 +64,12 @@ public class PlayerMovement : MonoBehaviour
         if(Mathf.Abs(recoilForce.y) > 0.01f)
         {
             _rB2d.linearVelocity = new Vector2(_rB2d.linearVelocity.x, recoilForce.y);
-            CurrentlyFalling = true;
+            //CurrentlyFalling = true;
         }
     }
     void FixedUpdate()
     {
+        CheckGroundWithRay();
         HandleMovement();
 
         //combines player walk-speed with horizontal recoil
@@ -74,15 +78,14 @@ public class PlayerMovement : MonoBehaviour
 
         //decay for horizontal recoil, floaty in air, but more friction on ground
         float decayRate = CurrentlyFalling ? airDrag : groundFriction; //compact if/else statement
-        externalVelocity.x = Mathf.MoveTowards(externalVelocity.x, 0, decayRate * Time.deltaTime);
+        externalVelocity.x = Mathf.MoveTowards(externalVelocity.x, 0, decayRate * Time.fixedDeltaTime);
 
-        animator.SetBool(FallingHash, CurrentlyFalling);
+        //animator.SetBool(FallingHash, CurrentlyFalling);
         animator.SetBool(WalkingHash, Mathf.Abs(moveInput.x) > 0.01f);
     }
     private void HandleMovement()
     {
         gameObject.GetComponent<SpriteRenderer>().flipX = !_pGRY.ShouldFlipY;
-        CheckGroundWithRay();
 
         _rB2d.linearVelocityX = moveInput.x * moveSpeed;
         animator.SetBool(FallingHash, CurrentlyFalling);
@@ -95,14 +98,44 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetBool(WalkingHash, true);
         }
-        
+        animator.SetBool(BackwardsHash, BackingUp());
+    }
+    private bool BackingUp() // this bool is only used for potential animator purposes
+    {
+        if(moveInput.x > 0 && !_pGRY.ShouldFlipY)
+        {
+            return true;
+        }
+        else if (moveInput.x < 0 && _pGRY.ShouldFlipY)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
     private void CheckGroundWithRay()
     {
-        Vector2 boxSize = new Vector2(_col.bounds.size.x * 0.9f, _col.bounds.size.y);
-        RaycastHit2D hit = Physics2D.BoxCast(_col.bounds.center, boxSize, 0f, Vector2.down, extraHeight, groundLayer);
+        if (_rB2d.linearVelocityY > 0.05f)
+        {
+            CurrentlyFalling = true;
+            return;
+        }
+        Vector2 boxSize = new(_col.bounds.size.x * 0.85f, _col.bounds.size.y);
+        Vector2 boxCent = new(_col.bounds.center.x, _col.bounds.min.y - (extraHeight * 0.5f));
 
-        CurrentlyFalling = hit.collider == null;
+        Collider2D hit = Physics2D.OverlapBox(boxCent, boxSize, 0f, groundLayer);
+
+        // ignore own collider
+        if (hit != null && hit.transform.root != transform.root)
+        {
+            CurrentlyFalling = false;
+        }
+        else
+        {
+            CurrentlyFalling = true;
+        }
     }
     private void OnDrawGizmosSelected()
     {

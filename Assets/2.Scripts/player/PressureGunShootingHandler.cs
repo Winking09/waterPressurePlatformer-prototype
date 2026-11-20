@@ -14,9 +14,13 @@ public class PressureGunShootingHandler : MonoBehaviour
     [SerializeField] private float flowRate = 0.2f;
     [SerializeField] private float waterForce;
     [SerializeField] private float recoil;
+    /*[Header("Audio related")] // yeah this is probably just a bad idea
+    [SerializeField] private AudioSource audSource;
+    [SerializeField] private AudioClip sprayingSFX;*/
     [Header("Visual recoil related")]
     [SerializeField] private float visualGunRecoil = 0.3f; // gun kickback in local units
     [SerializeField] private float recoilSmoothTime = 0.08f; // lower for snappier kickback
+    
     private Vector3 OriginalLocalPos
     {
         get
@@ -43,40 +47,33 @@ public class PressureGunShootingHandler : MonoBehaviour
             playerMovement = gameObject.GetComponent<PlayerMovement>();
         }
         StartCoroutine(nameof(SprayWater)); // kickstart the loop
-        
     }
     void OnEnable()
     {
-        holdAction.started += StartedAttack; // add holdaction to the respective func
         holdAction.performed += HoldingAttack; // add holdaction to the respective func
         holdAction.canceled += ReleaseAttack; // add holdaction to the respective func
     }
     void OnDisable()
     {
-        holdAction.started -= StartedAttack; // remove holdaction to the respective func 
         holdAction.performed -= HoldingAttack; // remove holdaction to the respective func 
         holdAction.canceled -= ReleaseAttack; // remove holdaction to the respective func 
         canSpray = false;
-        waterEffect.Stop();
+        waterEffect.Clear();
     }
-    private void StartedAttack(InputAction.CallbackContext _inCalCon)
-    {
-        //waterEffect.Clear();
-    }
+
     private void HoldingAttack(InputAction.CallbackContext _inCalCon)
     {
-        /*if (!spraying)
-        {
-            Invoke(nameof(KickstartSprayWater), 0.02f); // kickstart the Coroutine when starting to hold the wash
-        }*/
         spraying = true;
     }
     private void ReleaseAttack(InputAction.CallbackContext _inCalCon)
     {
-        //StopCoroutine(nameof(SprayWater));
         spraying = false;
     }
     private void LateUpdate()
+    {
+        CalculateOffset();
+    }
+    private void CalculateOffset()
     {
         // calculate offset. push back when spraying, none when resting
         float targetOffset = spraying ? visualGunRecoil : 0f;
