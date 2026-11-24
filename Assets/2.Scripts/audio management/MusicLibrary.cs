@@ -4,6 +4,7 @@ using UnityEngine;
 public struct MusicTrack
 {
     public string trackName;
+    public float loopStartTime;
     public AudioClip clip;
 }
  
@@ -20,6 +21,7 @@ public class MusicLibrary : MonoBehaviour
                 return track.clip;
             }
         }
+        Debug.LogError("Couldn't find the track :/");
         return null;
     }
 }

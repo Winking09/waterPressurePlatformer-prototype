@@ -10,13 +10,13 @@ public struct SoundEffects
 public class SoundLibrary : MonoBehaviour
 {
     public SoundEffects[] soundEffect;
-    public AudioClip GetClipFromName(string name)
+    public SoundEffects? GetSoundEffectFromName(string name)
     {
-        foreach (var soundEffect in soundEffect)
+        foreach (var effect in soundEffect)
         {
-            if(soundEffect.groupID == name)
+            if(effect.groupID == name)
             {
-                return soundEffect.clips[Random.Range(0, soundEffect.clips.Length)];
+                return effect;
             }
         }
         return null;

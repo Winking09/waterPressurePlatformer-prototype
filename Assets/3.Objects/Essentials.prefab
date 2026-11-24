@@ -296,7 +296,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1315469560042789652}
   - component: {fileID: 6032949433707580388}
+  - component: {fileID: 5343423818891104947}
   - component: {fileID: 5851525847965962952}
+  - component: {fileID: 7735303993150687951}
   m_Layer: 0
   m_Name: sound manager
   m_TagString: Untagged
@@ -338,6 +340,19 @@ MonoBehaviour:
     loppingSFX: 0
     clips:
     - {fileID: 8300000, guid: 896a4065c452f46f6abccc6ea7892d6d, type: 3}
+--- !u!114 &5343423818891104947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923267315276680244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8cf8a6eb66374e8db1094341921d9b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  tracks: []
 --- !u!114 &5851525847965962952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,6 +367,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   sfxLibrary: {fileID: 6032949433707580388}
   sfxAudSource2D: {fileID: 1397490691094200010}
+--- !u!114 &7735303993150687951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923267315276680244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 297c79920d48c48b6805c3f2f4ac978a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  musicLibrary: {fileID: 5343423818891104947}
+  musicSource: {fileID: 6702762899938990354}
 --- !u!1 &1376704058735372128
 GameObject:
   m_ObjectHideFlags: 0

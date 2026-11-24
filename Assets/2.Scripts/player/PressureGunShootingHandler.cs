@@ -14,9 +14,9 @@ public class PressureGunShootingHandler : MonoBehaviour
     [SerializeField] private float flowRate = 0.2f;
     [SerializeField] private float waterForce;
     [SerializeField] private float recoil;
-    /*[Header("Audio related")] // yeah this is probably just a bad idea
+    [Header("Audio related")] // yeah this is probably just a bad idea
     [SerializeField] private AudioSource audSource;
-    [SerializeField] private AudioClip sprayingSFX;*/
+    [SerializeField] private AudioClip sprayingSFX;
     [Header("Visual recoil related")]
     [SerializeField] private float visualGunRecoil = 0.3f; // gun kickback in local units
     [SerializeField] private float recoilSmoothTime = 0.08f; // lower for snappier kickback
@@ -50,17 +50,24 @@ public class PressureGunShootingHandler : MonoBehaviour
     }
     void OnEnable()
     {
+        holdAction.started += StartedAttack; // add holdaction to the respective func
         holdAction.performed += HoldingAttack; // add holdaction to the respective func
         holdAction.canceled += ReleaseAttack; // add holdaction to the respective func
+
     }
     void OnDisable()
     {
+        holdAction.started -= StartedAttack; // add holdaction to the respective func
         holdAction.performed -= HoldingAttack; // remove holdaction to the respective func 
         holdAction.canceled -= ReleaseAttack; // remove holdaction to the respective func 
         canSpray = false;
         waterEffect.Clear();
     }
 
+    private void StartedAttack(InputAction.CallbackContext _inCalCon)
+    {
+        SoundManager.Instance.PlaySound3D("Spraying", PressureGun);
+    }
     private void HoldingAttack(InputAction.CallbackContext _inCalCon)
     {
         spraying = true;
@@ -68,6 +75,7 @@ public class PressureGunShootingHandler : MonoBehaviour
     private void ReleaseAttack(InputAction.CallbackContext _inCalCon)
     {
         spraying = false;
+        SoundManager.Instance.FadeOutLooping3D("Spraying", 0.2f);
     }
     private void LateUpdate()
     {

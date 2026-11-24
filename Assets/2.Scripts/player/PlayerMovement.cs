@@ -38,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
         {
             _pGRY = FindAnyObjectByType<PressureGunRotateOnY>();
         }
+        //MusicManager.Instance.PlayMusic("Test", 0.2f); // only used for testing purposes, comment this later
     }
     public void OnMove(InputValue _inVal)
     {
