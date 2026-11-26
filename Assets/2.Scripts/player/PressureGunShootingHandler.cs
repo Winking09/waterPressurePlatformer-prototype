@@ -14,9 +14,6 @@ public class PressureGunShootingHandler : MonoBehaviour
     [SerializeField] private float flowRate = 0.2f;
     [SerializeField] private float waterForce;
     [SerializeField] private float recoil;
-    [Header("Audio related")] // yeah this is probably just a bad idea
-    [SerializeField] private AudioSource audSource;
-    [SerializeField] private AudioClip sprayingSFX;
     [Header("Visual recoil related")]
     [SerializeField] private float visualGunRecoil = 0.3f; // gun kickback in local units
     [SerializeField] private float recoilSmoothTime = 0.08f; // lower for snappier kickback
@@ -116,7 +113,12 @@ public class PressureGunShootingHandler : MonoBehaviour
 
         float zAngle = PressureGun.transform.eulerAngles.z;
 
-        if (zAngle > 45 && zAngle < 135)
+        if (zAngle > 45 && zAngle < 135 && playerMovement.jumped)
+        {
+            // Rocket-jump upward boost
+            playerMovement.AddRecoil(new Vector2(0f, recoil)*1.75f);
+        }
+        else if (zAngle > 45 && zAngle < 135)
         {
             // Rocket-jump upward boost
             playerMovement.AddRecoil(new Vector2(0f, recoil));

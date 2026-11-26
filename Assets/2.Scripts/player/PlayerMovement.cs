@@ -1,5 +1,7 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
+using System.Threading;
+using System.Collections;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(Animator))]
@@ -27,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float extraHeight;
     private Rigidbody2D _rB2d;
     private Collider2D _col;
+    public bool jumped = false;
     private bool CurrentlyFalling = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -47,16 +50,32 @@ public class PlayerMovement : MonoBehaviour
     public void OnJump()
     {
         animator.SetTrigger(JumpHash);
+        if (!jumped && !CurrentlyFalling)
+        {   
+            jumped = true;
+        }
         Jump();
     }
     public void Jump()
     {
-        if (!CurrentlyFalling)
+        if (!CurrentlyFalling && jumped)
         {
+            if (CurrentlyFalling)
+            {
+                jumped = false;
+                CancelInvoke(nameof(InvokeToTriggerJumpedBool));// cancells invoke if on ground and jumped
+            }
             SoundManager.Instance.PlaySound3D("Jump" ,transform.position);
             _rB2d.linearVelocityY = 0;
-            _rB2d.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            AddRecoil(Vector2.up * jumpForce);
+            Invoke(nameof(InvokeToTriggerJumpedBool), 0.75f);
         }
+    }
+    private void InvokeToTriggerJumpedBool()
+    {
+        //Debug.Log("reseti");
+        jumped = false;
+        CancelInvoke(nameof(InvokeToTriggerJumpedBool));// cancells invoke if on ground and jumped
     }
     public void AddRecoil(Vector2 recoilForce)
     {
@@ -118,11 +137,14 @@ public class PlayerMovement : MonoBehaviour
     }
     private void CheckGroundWithRay()
     {
-        if (_rB2d.linearVelocityY > 0.05f)
+        /*float xVelo = _rB2d.linearVelocityX;
+        if(xVelo > 0) xVelo *=-1;
+        if (xVelo + _rB2d.linearVelocityY > 0.35f)
         {
+            Debug.Log("Y "+_rB2d.linearVelocityY +" X "+ _rB2d.linearVelocityX);
             CurrentlyFalling = true;
             return;
-        }
+        }*/
         Vector2 boxSize = new(_col.bounds.size.x * 0.85f, _col.bounds.size.y);
         Vector2 boxCent = new(_col.bounds.center.x, _col.bounds.min.y - (extraHeight * 0.5f));
 

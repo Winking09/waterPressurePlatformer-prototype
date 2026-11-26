@@ -62,7 +62,7 @@ public class SoundManager : MonoBehaviour
         if (clip == null) return null;
 
         // Create the temporary 3D AudioSource for both looping and one-shot sounds
-        GameObject tempGO = new GameObject((effect.Value.loppingSFX ? "Looping3DSound_" : "OneShot3DSound_") + soundName);
+        GameObject tempGO = new((effect.Value.loppingSFX ? "Looping3DSound_" : "OneShot3DSound_") + soundName);
         tempGO.transform.position = pos;
 
         if (parentToFollow != null)
@@ -72,6 +72,7 @@ public class SoundManager : MonoBehaviour
 
         AudioSource aSource = tempGO.AddComponent<AudioSource>();
         aSource.clip = clip;
+        aSource.volume = effect.Value.volume;
         aSource.spatialBlend = 1.0f;
 
         if (effect.Value.loppingSFX)

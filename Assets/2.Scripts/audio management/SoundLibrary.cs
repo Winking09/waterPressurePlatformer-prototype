@@ -5,6 +5,7 @@ public struct SoundEffects
 {
     public string groupID;
     public bool loppingSFX;
+    public float volume;
     public AudioClip[] clips;
 }
 public class SoundLibrary : MonoBehaviour
