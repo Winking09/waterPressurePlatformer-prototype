@@ -126,7 +126,7 @@ public class PressureGunShootingHandler : MonoBehaviour
         else
         {
             // Directional knockback opposite to where the nozzle aims
-            Vector2 knockback = -nuzzle.transform.up * (recoil / 2f);
+            Vector2 knockback = -nuzzle.transform.up * (recoil / 2);
             playerMovement.AddRecoil(knockback);
         }
     }

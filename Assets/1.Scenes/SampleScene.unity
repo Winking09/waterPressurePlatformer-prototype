@@ -1660,22 +1660,42 @@ PrefabInstance:
       propertyPath: CollisionModule.m_EnergyLossOnCollision.scalar
       value: 0.75
       objectReference: {fileID: 0}
+    - target: {fileID: 1315469560042789652, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1315469560042789652, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1824205778346564638, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: recoil
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: tracks.Array.size
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: tracks.Array.data[0].clip
       value: 
-      objectReference: {fileID: 8300000, guid: 169dbe94fd8ef474ba6a38f290745684, type: 3}
+      objectReference: {fileID: 8300000, guid: 9040f72587ba14204ac162d3a28dd7ff, type: 3}
     - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: tracks.Array.data[1].clip
       value: 
       objectReference: {fileID: 8300000, guid: 19acfb61679444ce88d51a95c66063e6, type: 3}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[2].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: efc409e5c32cc43d0905dd1cfbb9a033, type: 3}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[3].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 07f8c1a9b60b14ed1a9c1719d4944682, type: 3}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[4].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 91db326259bb9425682fc12a448a81f2, type: 3}
     - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: tracks.Array.data[0].trackName
       value: Dire docks
@@ -1685,24 +1705,52 @@ PrefabInstance:
       value: Test
       objectReference: {fileID: 0}
     - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[2].trackName
+      value: Dire docks remix
+      objectReference: {fileID: 0}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[3].trackName
+      value: Waterboards diving
+      objectReference: {fileID: 0}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[4].trackName
+      value: Crashed metroid
+      objectReference: {fileID: 0}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: tracks.Array.data[1].loopStartTime
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[2].loopStartTime
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[3].loopStartTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5343423818891104947, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: tracks.Array.data[4].loopStartTime
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6032949433707580388, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: soundEffect.Array.size
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6032949433707580388, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: soundEffect.Array.data[0].volume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6032949433707580388, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: soundEffect.Array.data[1].volume
-      value: 100
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6032949433707580388, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: soundEffect.Array.data[2].volume
-      value: 100
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6032949433707580388, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: soundEffect.Array.data[3].volume
-      value: 75
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6032949433707580388, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: soundEffect.Array.data[1].groupID

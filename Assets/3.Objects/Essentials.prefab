@@ -37,6 +37,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1315469560042789652}
   - {fileID: 6605660286822153839}
   m_Father: {fileID: 6115949807777358221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -79,6 +80,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   extraHeight: 0.3
+  jumped: 0
 --- !u!114 &1824205778346564638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,12 +318,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.24876, y: -0.30875, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7664860322246480651}
   - {fileID: 7389726363446371805}
-  m_Father: {fileID: 6115949807777358221}
+  m_Father: {fileID: 265629361489193262}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6032949433707580388
 MonoBehaviour:
@@ -338,6 +340,7 @@ MonoBehaviour:
   soundEffect:
   - groupID: Jump
     loppingSFX: 0
+    volume: 0
     clips:
     - {fileID: 8300000, guid: 896a4065c452f46f6abccc6ea7892d6d, type: 3}
 --- !u!114 &5343423818891104947
@@ -948,7 +951,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1315469560042789652}
   - {fileID: 265629361489193262}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
