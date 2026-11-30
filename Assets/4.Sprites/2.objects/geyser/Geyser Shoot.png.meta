@@ -1,0 +1,424 @@
+fileFormatVersion: 2
+guid: 93d8fdd5f08734777a49738f1cef074c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3339106402288963448
+    second: Geyser Shoot_0
+  - first:
+      213: 700651761249431486
+    second: Geyser Shoot_1
+  - first:
+      213: -3547915000253236463
+    second: Geyser Shoot_2
+  - first:
+      213: 2068192886192741936
+    second: Geyser Shoot_3
+  - first:
+      213: -1345093213125373933
+    second: Geyser Shoot_4
+  - first:
+      213: 7388488070553264066
+    second: Geyser Shoot_5
+  - first:
+      213: 7002165695361190077
+    second: Geyser Shoot_6
+  - first:
+      213: 555781676669602034
+    second: Geyser Shoot_7
+  - first:
+      213: -5144288610474871997
+    second: Geyser Shoot_8
+  - first:
+      213: -6221465635772985013
+    second: Geyser Shoot_9
+  - first:
+      213: -253354856016332263
+    second: Geyser Shoot_10
+  - first:
+      213: -8624656715789578048
+    second: Geyser Shoot_11
+  - first:
+      213: -3546133969112305776
+    second: Geyser Shoot_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 35
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Geyser Shoot_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 268
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f8aafd493e65e20800000000000000
+      internalID: 3339106402288963448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_1
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 268
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf268c801739b900800000000000000
+      internalID: 700651761249431486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_2
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 268
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b30acda1643cec0800000000000000
+      internalID: -3547915000253236463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_3
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 268
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e1284e872b3bc10800000000000000
+      internalID: 2068192886192741936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_4
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 141
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3109fd969d4455de0800000000000000
+      internalID: -1345093213125373933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_5
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 141
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cfd98811ce298660800000000000000
+      internalID: 7388488070553264066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_6
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 141
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db80e62d990bc2160800000000000000
+      internalID: 7002165695361190077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_7
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 141
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f800928d7886b700800000000000000
+      internalID: 555781676669602034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_8
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 14
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343be8ea3c0db98b0800000000000000
+      internalID: -5144288610474871997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_9
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 14
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41937d87f9e8a9a0800000000000000
+      internalID: -6221465635772985013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Geyser Shoot_10
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 14
+        width: 93
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ab60dc917eb7cf0800000000000000
+      internalID: -253354856016332263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4914bdbb410e54c22a4dbf623f0abc89
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":93.0,"y":64.0},"gridSpriteOffset":{"x":20.0,"y":52.0},"gridSpritePadding":{"x":35.0,"y":63.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Geyser Shoot_0: 3339106402288963448
+      Geyser Shoot_1: 700651761249431486
+      Geyser Shoot_10: -253354856016332263
+      Geyser Shoot_2: -3547915000253236463
+      Geyser Shoot_3: 2068192886192741936
+      Geyser Shoot_4: -1345093213125373933
+      Geyser Shoot_5: 7388488070553264066
+      Geyser Shoot_6: 7002165695361190077
+      Geyser Shoot_7: 555781676669602034
+      Geyser Shoot_8: -5144288610474871997
+      Geyser Shoot_9: -6221465635772985013
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

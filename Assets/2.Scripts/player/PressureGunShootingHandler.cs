@@ -12,7 +12,7 @@ public class PressureGunShootingHandler : MonoBehaviour
     [SerializeField] private GameObject nuzzle;
     [Header("Related to the scripts actions")]
     [SerializeField] private float flowRate = 0.2f;
-    [SerializeField] private float waterForce;
+    //[SerializeField] private float waterForce;
     [SerializeField] private float recoil;
     [Header("Visual recoil related")]
     [SerializeField] private float visualGunRecoil = 0.3f; // gun kickback in local units
@@ -115,19 +115,19 @@ public class PressureGunShootingHandler : MonoBehaviour
 
         if (zAngle > 45 && zAngle < 135 && playerMovement.jumped)
         {
-            // Rocket-jump upward boost
-            playerMovement.AddRecoil(new Vector2(0f, recoil)*1.75f);
+            // rocket-jump upward boost
+            playerMovement.AddThrust(new Vector2(0f, recoil)*1.75f);
         }
         else if (zAngle > 45 && zAngle < 135)
         {
-            // Rocket-jump upward boost
-            playerMovement.AddRecoil(new Vector2(0f, recoil));
+            // ditto, but start losing height
+            playerMovement.AddThrust(new Vector2(0f, recoil));
         }
         else
         {
             // Directional knockback opposite to where the nozzle aims
             Vector2 knockback = -nuzzle.transform.up * (recoil / 2);
-            playerMovement.AddRecoil(knockback);
+            playerMovement.AddThrust(knockback);
         }
     }
 }

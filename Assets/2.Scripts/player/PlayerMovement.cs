@@ -1,7 +1,5 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
-using System.Threading;
-using System.Collections;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(Animator))]
@@ -42,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
             _pGRY = FindAnyObjectByType<PressureGunRotateOnY>();
         }
         SoundManager.Instance.PlaySound3D("Tank ambience", gameObject);
-        MusicManager.Instance.PlayMusic("Waterboards diving", 0.2f); // only used for testing purposes, comment this later
+        //MusicManager.Instance.PlayMusic("Waterboards diving", 0.2f); // only used for testing purposes, comment this later
     }
     public void OnMove(InputValue _inVal)
     {
@@ -51,10 +49,7 @@ public class PlayerMovement : MonoBehaviour
     public void OnJump()
     {
         animator.SetTrigger(JumpHash);
-        if (!jumped && !CurrentlyFalling)
-        {   
-            jumped = true;
-        }
+        if (!jumped && !CurrentlyFalling) jumped = true;
         Jump();
     }
     public void Jump()
@@ -67,7 +62,9 @@ public class PlayerMovement : MonoBehaviour
                 CancelInvoke(nameof(InvokeToTriggerJumpedBool));// cancells invoke if on ground and jumped
             }
             SoundManager.Instance.PlaySound3D("Jump" ,transform.position);
-            _rB2d.linearVelocityY = 0;
+
+            // for upward boosts to not overlap
+            //if(_rB2d.linearVelocityY < 0) _rB2d.linearVelocityY = 0;
             AddRecoil(Vector2.up * jumpForce);
             Invoke(nameof(InvokeToTriggerJumpedBool), 0.75f);
         }
@@ -84,11 +81,29 @@ public class PlayerMovement : MonoBehaviour
 
         if(Mathf.Abs(recoilForce.y) > 0.01f)
         {
-            _rB2d.linearVelocity = new Vector2(_rB2d.linearVelocity.x, recoilForce.y);
+            _rB2d.linearVelocity = new Vector2(_rB2d.linearVelocity.x, _rB2d.linearVelocityY + recoilForce.y);
             //CurrentlyFalling = true;
         }
     }
+    public void AddThrust(Vector2 thrustForce)
+    { // only use with the gun!!!
+        externalVelocity.x += thrustForce.x;
+
+        if (thrustForce.y > 0f)
+        {
+            float newY = Mathf.Max(_rB2d.linearVelocity.y, thrustForce.y);
+            _rB2d.linearVelocity = new Vector2(_rB2d.linearVelocity.x, newY);
+        }
+        else if (thrustForce.y < 0f)
+        {
+            _rB2d.linearVelocity = new Vector2(_rB2d.linearVelocity.x, _rB2d.linearVelocity.y + thrustForce.y);
+        }
+    }
     void FixedUpdate()
+    {
+        FixedHandler();
+    }
+    private void FixedHandler()
     {
         CheckGroundWithRay();
         HandleMovement();
@@ -108,7 +123,7 @@ public class PlayerMovement : MonoBehaviour
     {
         gameObject.GetComponent<SpriteRenderer>().flipX = !_pGRY.ShouldFlipY;
 
-        _rB2d.linearVelocityX = moveInput.x * moveSpeed;
+        //_rB2d.linearVelocityX = moveInput.x * moveSpeed;
         animator.SetBool(FallingHash, CurrentlyFalling);
         //Debug.Log(CurrentlyFalling);
         if (moveInput == Vector2.zero) // for animator
@@ -167,7 +182,8 @@ public class PlayerMovement : MonoBehaviour
         if (_col == null) return;
 
         Gizmos.color = CurrentlyFalling ? Color.red : Color.green;
-        Vector3 boxSize = new Vector3(_col.bounds.size.x * 0.9f, _col.bounds.size.y, 0f);
-        Gizmos.DrawWireCube(_col.bounds.center + Vector3.down * extraHeight, boxSize);
+        Vector2 boxSize = new(_col.bounds.size.x * 0.85f, _col.bounds.size.y);
+        Vector2 boxCent = new(_col.bounds.center.x, _col.bounds.min.y - (extraHeight * 0.5f));
+        Gizmos.DrawWireCube(boxCent, boxSize);
     }
 }
