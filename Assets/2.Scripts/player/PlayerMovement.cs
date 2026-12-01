@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float extraHeight;
     private Rigidbody2D _rB2d;
     private Collider2D _col;
+    [HideInInspector]
     public bool jumped = false;
     private bool CurrentlyFalling = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
