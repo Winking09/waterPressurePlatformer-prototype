@@ -2,29 +2,56 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
+using System.Linq;
 
 
 public class PlayerStatus : MonoBehaviour
 {
-    private static PlayerStatus Instance;
+    private int lastScene = 0;
+    private int currentScene = 0;
+    public static PlayerStatus Instance;
     [SerializeField] private TMP_Text deathCounter;
     [SerializeField] private GameObject pausePanel;
     private InputAction pauseAction;
     private int playerDeaths = 0;
     private GameObject player;
-    void Awake()
+    void Start()
+    {
+        Debug.Log("Start");
+        SetupSystems();
+    }
+    private void SetupSystems()
     {
         if (Instance != null)
         {
             Destroy(gameObject);
+            return;
         }
         else
         {
             Instance = this;
+            SceneManager.sceneLoaded += OnSceneLoaded;
             player = GameObject.FindGameObjectWithTag("Player");
         }
         pauseAction = InputSystem.actions.FindAction("Pause");
         pausePanel.SetActive(false);
+
+        //player.transform.position = GameObject.FindGameObjectWithTag("Spawn").transform.position;
+        
+        List<GameObject> temp;
+        temp = GameObject.FindGameObjectsWithTag("Spawn").ToList();
+        foreach(GameObject spawn in temp)
+        {
+            if (spawn.GetComponent<SpawnCamConfiner>().fromWhichSceneSpawn < 0)
+            {
+                player.transform.position = spawn.transform.position;
+            }
+        }
+    }
+    void OnDestroy()
+    {
+        if (Instance == this) SceneManager.sceneLoaded -= OnSceneLoaded;
     }
     void Update()
     {
@@ -47,13 +74,45 @@ public class PlayerStatus : MonoBehaviour
             pausePanel.SetActive(true);
         }
     }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        currentScene = SceneManager.GetActiveScene().buildIndex;
+
+        if(GameObject.FindGameObjectsWithTag("Spawn") != null)
+        { // find any object with the "Spawn" tag, and put the player there
+            Debug.Log("Looking for a spawn");
+            if (true)
+            {
+                List<GameObject> temp;
+                temp = GameObject.FindGameObjectsWithTag("Spawn").ToList();
+                foreach(GameObject spawn in temp)
+                {
+                    Debug.Log(nameof(spawn));
+                    if (spawn.GetComponent<SpawnCamConfiner>().fromWhichSceneSpawn == lastScene)
+                    {
+                        Debug.Log("Found a match!");
+                        player.transform.position = spawn.transform.position;
+                        //break;
+                    }
+                    Debug.Log("Searchin'");
+                }
+                Debug.LogWarning("Didn't find any matches");
+            }
+            //else player.transform.position = GameObject.FindGameObjectWithTag("Spawn").transform.position;
+        } // if not found, just put the player at origo
+        else player.transform.position = Vector2.zero;
+    }
 
     public void ChangeScene(bool specificScene = false, int _levelIndexToLoad = -1)
     {
+        player.transform.position = Vector2.zero;
+        lastScene = SceneManager.GetActiveScene().buildIndex;
+
         if (specificScene)
         {
             if (_levelIndexToLoad >= -1)
             {
+                Debug.Log("Going to specified scene");
                 SceneManager.LoadScene(_levelIndexToLoad);
             }
             else
@@ -64,6 +123,7 @@ public class PlayerStatus : MonoBehaviour
         }
         else if(SceneManager.sceneCountInBuildSettings >= SceneManager.GetActiveScene().buildIndex + 1)
         { // if this scenes build index is smaller OR equal to the amount in the build settings, go thru
+            Debug.Log("Going to next scene in build index");
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex +1);
         }
         else
@@ -71,14 +131,6 @@ public class PlayerStatus : MonoBehaviour
             Debug.LogError("Went outside of the scene build index!");
             return;
         }
-
-        if(GameObject.FindGameObjectWithTag("Spawn") != null)
-        { // find any object with the "Spawn" tag, and put the player there
-            player.transform.position = GameObject.FindGameObjectWithTag("Spawn").transform.position;
-        } // if not found, just put the player at origo
-        else player.transform.position = Vector2.zero;
-
-
     }
     public void KillPlayer()
     {
@@ -90,6 +142,7 @@ public class PlayerStatus : MonoBehaviour
     private void Retry()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        player.transform.position = GameObject.FindGameObjectWithTag("Spawn").transform.position;
         //diePopUp.SetActive(false);
     }
 }

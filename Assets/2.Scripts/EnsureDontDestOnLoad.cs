@@ -1,8 +1,17 @@
 using UnityEngine;
 public class EnsureDontDestOnLoad : MonoBehaviour
 {
-    void Start()
+    void Awake()
     {
-        DontDestroyOnLoad(gameObject);
+        if(GameObject.FindGameObjectsWithTag("Essential").Length > 1 && FindAnyObjectByType<EnsureDontDestOnLoad>() != null)
+        {
+            Debug.Log("DESTROY!!! -Sisyphus prime");
+            Destroy(gameObject);
+            return;
+        }
+        else
+        {
+            DontDestroyOnLoad(gameObject);
+        }
     }
 }
