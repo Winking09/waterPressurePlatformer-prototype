@@ -1,5 +1,6 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEngine.UI;
 public class PlayerAimRotation : MonoBehaviour
 {
     [HideInInspector]
@@ -8,8 +9,12 @@ public class PlayerAimRotation : MonoBehaviour
     public GameObject heldTool;
     [SerializeField] private float spaceBetweenCrosshair = 3;
     [Header("Aiming options")]
-    public bool aimAtMouse;
+    [SerializeField] private Toggle invertRad;
     public bool invertRadius = false;
+    [SerializeField] private Toggle aimAtMouce;
+    public bool aimAtMouse = true;
+    
+    /*----------------------*/
     private Camera cam;
     private float angleForSight; 
     private Vector3 targetPos;
@@ -29,11 +34,23 @@ public class PlayerAimRotation : MonoBehaviour
             return targetPos;
         }
     }
+    /*----------------------*/
 
     void Awake()
     {
         cam = Camera.main;
     }
+    public void ChangeMouseAim()
+    {
+        bool change = aimAtMouce.isOn;
+        aimAtMouse = change;
+    }
+    public void ChangeInvertAim()
+    {
+        bool change = invertRad.isOn;
+        invertRadius = change;
+    }
+
     private void FigureOutDirection(Vector2 _inVal)
     {
         if (aimAtMouse)
@@ -67,7 +84,6 @@ public class PlayerAimRotation : MonoBehaviour
         if (!invertRadius)
         {
             rotationForTool = Quaternion.AngleAxis(angleForSight + 90, Vector3.forward);//used to rotate the gun
-            
         }
         else
         {

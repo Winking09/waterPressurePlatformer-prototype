@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 701460eee2a4b48aaa839f298be14338
+guid: b4561305888a24fb191cf8053511534b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2662638936598959331
-    second: c264df56b1439dabfc9662e59365bcd8_0
+      213: -6253141254504711487
+    second: toggleCheckmark_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 115
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: acUnit
+      name: toggleCheckmark_0
       rect:
         serializedVersion: 2
-        x: 164
-        y: 55
-        width: 469
-        height: 362
+        x: 20
+        y: 22
+        width: 225
+        height: 221
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3e4da1d610893f420800000000000000
-      internalID: 2662638936598959331
+      spriteID: 1caf7ead8216839a0800000000000000
+      internalID: -6253141254504711487
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 42c7e7d2991704771b0d2d0357b98ae6
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      acUnit: 2662638936598959331
+      toggleCheckmark_0: -6253141254504711487
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

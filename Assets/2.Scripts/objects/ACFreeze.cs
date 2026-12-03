@@ -20,10 +20,10 @@ public class ACFreeze : MonoBehaviour
     {
         if (other.CompareTag("PlayerBullet"))
         {
-            Debug.Log("Entered");
-            if(hits != 0 && hits%5 == 0 && !frozen)
+            //Debug.Log("Entered");
+            if(hits != 0 && hits%7 == 0 && !frozen)
             {
-                Debug.Log("Freezing");
+                //Debug.Log("Freezing");
                 FreezePlatform();
                 //Debug.Log("hit for ten");
                 hits=0;
@@ -42,7 +42,7 @@ public class ACFreeze : MonoBehaviour
     {
         if (frozen)
         {
-            Debug.Log("Thawing platform");
+            //Debug.Log("Thawing platform");
             
             boxColl2D.excludeLayers = _pLM;
             gameObject.GetComponent<SpriteRenderer>().sprite = acUnit;

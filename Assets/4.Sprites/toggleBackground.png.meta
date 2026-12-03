@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 710346899242448d5b46966e59a4b28c
+guid: 022939253559645dbb6ff7e2f6ecaf6f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -856085545168688419
-    second: ice_0
+      213: 3892653427496216698
+    second: toggleBackground_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ice_0
+      name: toggleBackground_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 293
-        height: 300
+        x: 7
+        y: 7
+        width: 242
+        height: 242
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ddaafde7bb29e14f0800000000000000
-      internalID: -856085545168688419
+      spriteID: a786e9b0bab750630800000000000000
+      internalID: 3892653427496216698
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ice_0: -856085545168688419
+      toggleBackground_0: 3892653427496216698
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
