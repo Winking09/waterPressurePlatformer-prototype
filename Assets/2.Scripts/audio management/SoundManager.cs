@@ -64,6 +64,7 @@ public class SoundManager : MonoBehaviour
         // Create the temporary 3D AudioSource for both looping and one-shot sounds
         GameObject tempGO = new((effect.Value.loppingSFX ? "Looping3DSound_" : "OneShot3DSound_") + soundName);
         tempGO.transform.position = pos;
+        tempGO.tag = "AudioSource";
 
         if (parentToFollow != null)
         {

@@ -321,8 +321,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b03bc0ae8483847b2969c8007cf10406, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  groundFriction: 25
-  airDrag: 3
+  groundFriction: 50
+  airDrag: 5
   moveSpeed: 10
   jumpForce: 25
   animator: {fileID: 5059696976571001955}
@@ -1178,8 +1178,8 @@ Transform:
   m_GameObject: {fileID: 2174523936388278476}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.9833, y: 0, z: 0}
-  m_LocalScale: {x: 0.7155983, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6988686022964632045}
@@ -2079,8 +2079,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
   BoundingShape2D: {fileID: 0}
-  Damping: 0.5
-  SlowingDistance: 2.5
+  Damping: 0
+  SlowingDistance: 0
   OversizeWindow:
     Enabled: 0
     MaxWindowSize: 64
@@ -2568,7 +2568,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 488ee3255c2fb49a58e3e6e5c9d2f17e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Instance: {fileID: 0}
 --- !u!1 &8444558180842761161
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,6 +8,7 @@ public class SpawnCamConfiner : MonoBehaviour
     public int fromWhichSceneSpawn;
     public void Awake()
     {
+        if (confiner == null) confiner = GameObject.FindGameObjectWithTag("Confiner").GetComponent<Collider2D>();
         GameObject camObj = GameObject.FindGameObjectWithTag("CinemachineCam");
         essentialCam = camObj.GetComponent<CinemachineConfiner2D>();
         essentialCam.BoundingShape2D = confiner;

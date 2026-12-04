@@ -43,6 +43,10 @@ public class PlayerMovement : MonoBehaviour
         SoundManager.Instance.PlaySound3D("Tank ambience", gameObject);
         //MusicManager.Instance.PlayMusic("Waterboards diving", 0.2f); // only used for testing purposes, comment this later
     }
+    public void OnDisable()
+    {
+        moveInput = Vector2.zero;
+    }
     public void OnMove(InputValue _inVal)
     {
         moveInput = _inVal.Get<Vector2>();
@@ -114,7 +118,7 @@ public class PlayerMovement : MonoBehaviour
         _rB2d.linearVelocity = new Vector2(totalX, _rB2d.linearVelocity.y);
 
         //decay for horizontal recoil, floaty in air, but more friction on ground
-        float decayRate = CurrentlyFalling ? airDrag : groundFriction; //compact if/else statement
+        float decayRate = CurrentlyFalling ? airDrag : groundFriction * 2; //compact if/else statement
         externalVelocity.x = Mathf.MoveTowards(externalVelocity.x, 0, decayRate * Time.fixedDeltaTime);
 
         //animator.SetBool(FallingHash, CurrentlyFalling);
@@ -154,14 +158,6 @@ public class PlayerMovement : MonoBehaviour
     }
     private void CheckGroundWithRay()
     {
-        /*float xVelo = _rB2d.linearVelocityX;
-        if(xVelo > 0) xVelo *=-1;
-        if (xVelo + _rB2d.linearVelocityY > 0.35f)
-        {
-            Debug.Log("Y "+_rB2d.linearVelocityY +" X "+ _rB2d.linearVelocityX);
-            CurrentlyFalling = true;
-            return;
-        }*/
         Vector2 boxSize = new(_col.bounds.size.x * 0.85f, _col.bounds.size.y);
         Vector2 boxCent = new(_col.bounds.center.x, _col.bounds.min.y - (extraHeight * 0.5f));
 

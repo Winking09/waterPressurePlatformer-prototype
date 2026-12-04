@@ -9,6 +9,8 @@ TagManager:
   - Spawn
   - CinemachineCam
   - Essential
+  - AudioSource
+  - Confiner
   layers:
   - Default
   - TransparentFX
