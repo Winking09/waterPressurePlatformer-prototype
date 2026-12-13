@@ -481,14 +481,14 @@ Rigidbody2D:
   m_LinearDamping: 0.1
   m_AngularDamping: 0.5
   m_GravityScale: 10
-  m_Material: {fileID: 6200000, guid: 7a14d4f1b73e2449abc3d74921b8b3da, type: 2}
+  m_Material: {fileID: 6200000, guid: 57502f184561a42ba9415de93182caae, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
@@ -1276,6 +1276,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aaa7ea3a12b914c959ea1a441ceae30c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  currentLevel: 0
+  lastScene: -1
   deathCounter: {fileID: 8488204790038934043}
   pausePanel: {fileID: 3096649125584238418}
 --- !u!1 &3096649125584238418
@@ -2079,8 +2081,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
   BoundingShape2D: {fileID: 0}
-  Damping: 0.5
-  SlowingDistance: 2.5
+  Damping: 0.3
+  SlowingDistance: 0
   OversizeWindow:
     Enabled: 0
     MaxWindowSize: 64
@@ -2396,7 +2398,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.07796369, g: 0.09831761, b: 0.2264151, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0

@@ -13,8 +13,9 @@ public class PlayerMovement : MonoBehaviour
     /*-------------------*/
     private Vector2 moveInput = Vector2.zero;
     [Header("Recoil & Momentum")]
-    [SerializeField] private float groundFriction = 25f;
-    [SerializeField] private float airDrag = 8f;
+    [SerializeField] private float maximumThrustVelo = Mathf.Infinity; // change in editor
+    [SerializeField] private float groundFriction = 25;
+    [SerializeField] private float airDrag = 8;
     private Vector2 externalVelocity = Vector2.zero;
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5;
@@ -42,6 +43,10 @@ public class PlayerMovement : MonoBehaviour
         }
         SoundManager.Instance.PlaySound3D("Tank ambience", gameObject);
         //MusicManager.Instance.PlayMusic("Waterboards diving", 0.2f); // only used for testing purposes, comment this later
+    }
+    private void OnDisable()
+    {
+        moveInput = Vector2.zero;
     }
     public void OnMove(InputValue _inVal)
     {
@@ -88,7 +93,11 @@ public class PlayerMovement : MonoBehaviour
     }
     public void AddThrust(Vector2 thrustForce)
     { // only use with the gun!!!
-        externalVelocity.x += thrustForce.x;
+        
+        if (Mathf.Abs(thrustForce.x) > 0.01f && !IsHittingWall(Mathf.Sign(thrustForce.x)))
+        {
+            externalVelocity.x += thrustForce.x;
+        }
 
         if (thrustForce.y > 0f)
         {
@@ -109,8 +118,16 @@ public class PlayerMovement : MonoBehaviour
         CheckGroundWithRay();
         HandleMovement();
 
+        if(externalVelocity.x > 0 && externalVelocity.x > maximumThrustVelo) externalVelocity.x = maximumThrustVelo;
+        else if(externalVelocity.x < 0 && -externalVelocity.x > maximumThrustVelo) externalVelocity.x = -maximumThrustVelo;
+
         //combines player walk-speed with horizontal recoil
         float totalX = (moveInput.x * moveSpeed) + externalVelocity.x;
+        if(Mathf.Abs(totalX) > 0.01f && IsHittingWall(Mathf.Sign(totalX)))
+        {
+            totalX = 0;
+            externalVelocity.x = 0;
+        }
         _rB2d.linearVelocity = new Vector2(totalX, _rB2d.linearVelocity.y);
 
         //decay for horizontal recoil, floaty in air, but more friction on ground
@@ -137,6 +154,23 @@ public class PlayerMovement : MonoBehaviour
         }
         animator.SetBool(BackwardsHash, BackingUp());
     }
+    private bool IsHittingWall(float direction)
+    {
+        // Slightly shrink height so the floor doesn't trigger a false wall hit
+        Vector2 boxSize = new(_col.bounds.size.x, _col.bounds.size.y * 0.85f);
+        float castDistance = 0.05f;
+
+        RaycastHit2D hit = Physics2D.BoxCast
+        (_col.bounds.center, 
+        boxSize, 
+        0f, 
+        new Vector2(direction, 0f), 
+        castDistance, 
+        groundLayer);
+
+        return hit.collider != null && hit.transform.root != transform.root;
+    }
+
     private bool BackingUp() // this bool is only used for potential animator purposes
     {
         if(moveInput.x > 0 && !_pGRY.ShouldFlipY)

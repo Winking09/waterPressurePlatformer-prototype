@@ -9,7 +9,7 @@ using System.Linq;
 public class PlayerStatus : MonoBehaviour
 {
     public int currentLevel = 0;
-    private int lastScene = 0;
+    public int lastScene = -1;
     private int currentScene = 0;
     public static PlayerStatus Instance;
     [SerializeField] private TMP_Text deathCounter;
@@ -157,17 +157,22 @@ public class PlayerStatus : MonoBehaviour
     {
         //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         List<GameObject> spawnPositions = GameObject.FindGameObjectsWithTag("Spawn").ToList();
+        bool spawnCeEstReal = false;
         foreach(GameObject spwnPos in spawnPositions)
         {
             if (spwnPos.GetComponent<SpawnCamConfiner>().fromWhichSceneSpawn == lastScene
             && spwnPos.GetComponent<SpawnCamConfiner>().currentLevel == currentLevel)
             {
+                spawnCeEstReal = true;
                 player.transform.position = spwnPos.transform.position;
-                break;
             }
         }
 
-        player.SetActive(true);
+        if(spawnCeEstReal) player.SetActive(true);
+        else
+        {
+            Debug.LogError("NO SPAWNS FOUND!!!");
+        }
         //diePopUp.SetActive(false);
     }
 }
