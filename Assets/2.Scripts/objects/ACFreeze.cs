@@ -1,12 +1,13 @@
 using UnityEngine;
-//[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(BoxCollider2D))]
 public class ACFreeze : MonoBehaviour
 {
-    [SerializeField] private BoxCollider2D boxColl2D;
+    private BoxCollider2D boxColl2D;
     [SerializeField] private Sprite acUnit;
     [SerializeField] private Sprite iceBlock;
     private LayerMask _pLM;
     private int hits;
+    [SerializeField] private int moduloHits = 10;
     private bool frozen = false;
     [SerializeField] private bool startFrozen = false;
     void Start()
@@ -21,15 +22,21 @@ public class ACFreeze : MonoBehaviour
         if (other.CompareTag("PlayerBullet"))
         {
             //Debug.Log("Entered");
-            if(hits != 0 && hits%7 == 0 && !frozen)
+            if(hits != 0 && hits%moduloHits == 0 && !frozen)
             {
+                gameObject.GetComponent<SpriteRenderer>().color = Color.white;
                 //Debug.Log("Freezing");
                 FreezePlatform();
                 //Debug.Log("hit for ten");
                 hits=0;
                 frozen = true;
+
             }
-            hits++;
+            else if (!frozen)
+            {
+                gameObject.GetComponent<SpriteRenderer>().color += Color.blue/moduloHits;
+                hits++;
+            }
         }
     }
     private void FreezePlatform()

@@ -2,9 +2,8 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class SpikeKiller : MonoBehaviour
 {
-    public void OnTriggerEnter2D(Collider2D col)
+    public void OnTriggerEnter2D(Collider2D coll)
     {
-        Debug.Log("KILL!!!");
-        if(col.CompareTag("Player")) PlayerStatus.Instance.KillPlayer();
+        if(coll.CompareTag("Player")) PlayerStatus.Instance.KillPlayer();
     }
 }

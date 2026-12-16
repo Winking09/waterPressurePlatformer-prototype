@@ -7,10 +7,9 @@ TagManager:
   - PlayerBullet
   - Ground
   - Spawn
-  - CinemachineCam
-  - Essential
-  - AudioSource
   - Confiner
+  - CinemachineCam
+  - HandlingVar
   layers:
   - Default
   - TransparentFX

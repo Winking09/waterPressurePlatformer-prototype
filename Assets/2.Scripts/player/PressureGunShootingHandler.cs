@@ -50,17 +50,17 @@ public class PressureGunShootingHandler : MonoBehaviour
         holdAction.started += StartedAttack; // add holdaction to the respective func
         holdAction.performed += HoldingAttack; // add holdaction to the respective func
         holdAction.canceled += ReleaseAttack; // add holdaction to the respective func
-        StartCoroutine(nameof(SprayWater));
-        //canSpray = true;
-
+        canSpray = true;
+        StartCoroutine(SprayWater());
     }
     void OnDisable()
     {
         holdAction.started -= StartedAttack; // add holdaction to the respective func
         holdAction.performed -= HoldingAttack; // remove holdaction to the respective func 
         holdAction.canceled -= ReleaseAttack; // remove holdaction to the respective func 
-        //canSpray = false;
-        //waterEffect.Clear();
+        canSpray = false;
+        StopCoroutine(SprayWater());
+        waterEffect.Clear();
     }
 
     private void StartedAttack(InputAction.CallbackContext _inCalCon)
@@ -97,7 +97,7 @@ public class PressureGunShootingHandler : MonoBehaviour
         //Debug.Log("Entered SprayWater IEnumerator");
         while(true)
         {
-            if (spraying)
+            if (spraying && canSpray)
             {
                 waterEffect.Play();
                 ApplyForce();

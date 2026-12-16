@@ -8,7 +8,9 @@ using System.Linq;
 
 public class PlayerStatus : MonoBehaviour
 {
-    private int lastScene = 0;
+    [SerializeField] private string songOnStart = "";
+    public int currentLevel = 0;
+    public int lastScene = -1;
     private int currentScene = 0;
     public static PlayerStatus Instance;
     [SerializeField] private TMP_Text deathCounter;
@@ -24,6 +26,7 @@ public class PlayerStatus : MonoBehaviour
     }
     private void SetupSystems()
     {
+
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -38,6 +41,7 @@ public class PlayerStatus : MonoBehaviour
         pauseAction = InputSystem.actions.FindAction("Pause");
         pausePanel.SetActive(false);
 
+        if(songOnStart != "") MusicManager.Instance.PlayMusic(songOnStart);
         //player.transform.position = GameObject.FindGameObjectWithTag("Spawn").transform.position;
         
         List<GameObject> temp;
@@ -45,10 +49,12 @@ public class PlayerStatus : MonoBehaviour
         foreach(GameObject spawn in temp)
         {
             if (spawn.GetComponent<SpawnCamConfiner>().fromWhichSceneSpawn < 0)
-            {
+            { // the starting spawn position will be from the one who is lower then 0
                 player.transform.position = spawn.transform.position;
+                spawn.GetComponent<SpawnCamConfiner>().ChangeCamBounds();
             }
         }
+        temp.Clear();
     }
     void OnDestroy()
     {
@@ -107,7 +113,7 @@ public class PlayerStatus : MonoBehaviour
         } // if not found, just put the player at origo
         else player.transform.position = Vector2.zero;
 
-        foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = false;
+        //foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = false;
         audSources.Clear();
     }
 
@@ -117,7 +123,7 @@ public class PlayerStatus : MonoBehaviour
         lastScene = SceneManager.GetActiveScene().buildIndex;
         audSources = GameObject.FindGameObjectsWithTag("AudioSource").ToList();
 
-        foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = true;
+        //foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = true;
 
         if (specificScene)
         {
@@ -150,11 +156,26 @@ public class PlayerStatus : MonoBehaviour
         deathCounter.SetText("Deaths =\n" + playerDeaths);
         Invoke(nameof(Retry),0.3f);
     }
-    private void Retry()
+    public void Retry()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        player.transform.position = GameObject.FindGameObjectWithTag("Spawn").transform.position;
-        player.SetActive(true);
+        //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        List<GameObject> spawnPositions = GameObject.FindGameObjectsWithTag("Spawn").ToList();
+        bool spawnCeEstReal = false;
+        foreach(GameObject spwnPos in spawnPositions)
+        {
+            if (spwnPos.GetComponent<SpawnCamConfiner>().fromWhichSceneSpawn == lastScene
+            && spwnPos.GetComponent<SpawnCamConfiner>().currentLevel == currentLevel)
+            {
+                spawnCeEstReal = true;
+                player.transform.position = spwnPos.transform.position;
+            }
+        }
+
+        if(spawnCeEstReal) player.SetActive(true);
+        else
+        {
+            Debug.LogError("NO SPAWNS FOUND!!!");
+        }
         //diePopUp.SetActive(false);
     }
 }

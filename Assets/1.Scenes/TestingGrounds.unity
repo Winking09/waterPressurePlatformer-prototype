@@ -2259,6 +2259,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 791298330}
     m_Modifications:
+    - target: {fileID: 5452110009269089994, guid: 6f3b1a73e2e5a4cfcb3adcacdd2ccca3, type: 3}
+      propertyPath: moduloHits
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 6823521646617353150, guid: 6f3b1a73e2e5a4cfcb3adcacdd2ccca3, type: 3}
       propertyPath: m_Name
       value: powerAC
@@ -2470,6 +2474,14 @@ PrefabInstance:
       propertyPath: BoundingShape2D
       value: 
       objectReference: {fileID: 2043130284}
+    - target: {fileID: 4316968468891360149, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.7055297
+      objectReference: {fileID: 0}
+    - target: {fileID: 4316968468891360149, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.3916509
+      objectReference: {fileID: 0}
     - target: {fileID: 6115949807777358221, guid: 88a970fa8f1204002920ceb7cf79032e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
