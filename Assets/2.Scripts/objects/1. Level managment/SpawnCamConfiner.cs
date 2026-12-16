@@ -8,7 +8,7 @@ public class SpawnCamConfiner : MonoBehaviour
     -----*/
 
     private CinemachineConfiner2D essentialCam;
-    [SerializeField] private Collider2D confiner;
+    //[SerializeField] private Collider2D confiner;
     public int fromWhichSceneSpawn;
     public int currentLevel;
     public void Awake()
@@ -16,7 +16,7 @@ public class SpawnCamConfiner : MonoBehaviour
         GameObject camObj = GameObject.FindGameObjectWithTag("CinemachineCam");
         if(gameObject.GetComponent<SpriteRenderer>() != null) gameObject.GetComponent<SpriteRenderer>().enabled = false;
         essentialCam = camObj.GetComponent<CinemachineConfiner2D>();
-        if (confiner == null) GameObject.FindGameObjectWithTag("Confiner").GetComponent<Collider2D>();
+        //if (confiner == null) GameObject.FindGameObjectWithTag("Confiner").GetComponent<Collider2D>();
     }
     public void ChangeCamBounds()
     {
@@ -53,12 +53,9 @@ public class SpawnCamConfiner : MonoBehaviour
             
             confiner = currConf.GetComponent<Collider2D>();
         }*/
-        
-        PlayerStatus.Instance.currentLevel = currentLevel;
-        PlayerStatus.Instance.lastScene = fromWhichSceneSpawn;
         CinemachineCamera camObj = GameObject.FindGameObjectWithTag("CinemachineCam").GetComponent<CinemachineCamera>();
         
-        essentialCam.BoundingShape2D = confiner;
+        //essentialCam.BoundingShape2D = confiner;
         FindAnyObjectByType<PlayerStatus>().currentLevel = currentLevel;
         essentialCam.InvalidateBoundingShapeCache(); // Ensures new bounds apply immediately
         camObj.LookAt = null;

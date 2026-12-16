@@ -9,6 +9,7 @@ TagManager:
   - Spawn
   - Confiner
   - CinemachineCam
+  - HandlingVar
   layers:
   - Default
   - TransparentFX

@@ -8,6 +8,7 @@ using System.Linq;
 
 public class PlayerStatus : MonoBehaviour
 {
+    [SerializeField] private string songOnStart = "";
     public int currentLevel = 0;
     public int lastScene = -1;
     private int currentScene = 0;
@@ -25,6 +26,7 @@ public class PlayerStatus : MonoBehaviour
     }
     private void SetupSystems()
     {
+
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -39,6 +41,7 @@ public class PlayerStatus : MonoBehaviour
         pauseAction = InputSystem.actions.FindAction("Pause");
         pausePanel.SetActive(false);
 
+        if(songOnStart != "") MusicManager.Instance.PlayMusic(songOnStart);
         //player.transform.position = GameObject.FindGameObjectWithTag("Spawn").transform.position;
         
         List<GameObject> temp;
@@ -110,7 +113,7 @@ public class PlayerStatus : MonoBehaviour
         } // if not found, just put the player at origo
         else player.transform.position = Vector2.zero;
 
-        foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = false;
+        //foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = false;
         audSources.Clear();
     }
 
@@ -120,7 +123,7 @@ public class PlayerStatus : MonoBehaviour
         lastScene = SceneManager.GetActiveScene().buildIndex;
         audSources = GameObject.FindGameObjectsWithTag("AudioSource").ToList();
 
-        foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = true;
+        //foreach(GameObject auSo in audSources) auSo.GetComponent<AudioSource>().mute = true;
 
         if (specificScene)
         {
@@ -153,7 +156,7 @@ public class PlayerStatus : MonoBehaviour
         deathCounter.SetText("Deaths =\n" + playerDeaths);
         Invoke(nameof(Retry),0.3f);
     }
-    private void Retry()
+    public void Retry()
     {
         //SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         List<GameObject> spawnPositions = GameObject.FindGameObjectsWithTag("Spawn").ToList();

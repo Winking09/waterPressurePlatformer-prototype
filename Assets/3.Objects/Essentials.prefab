@@ -288,7 +288,7 @@ Transform:
   m_Children:
   - {fileID: 1315469560042789652}
   - {fileID: 6605660286822153839}
-  m_Father: {fileID: 6115949807777358221}
+  m_Father: {fileID: 3307525336760440200}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1079383518426484534
 MonoBehaviour:
@@ -321,6 +321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b03bc0ae8483847b2969c8007cf10406, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  maximumThrustVelo: Infinity
   groundFriction: 50
   airDrag: 5
   moveSpeed: 10
@@ -1241,6 +1242,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3307525336760440200}
   - component: {fileID: 8845873534456175360}
+  - component: {fileID: 7724755049139824845}
   m_Layer: 0
   m_Name: HandlingVar
   m_TagString: Untagged
@@ -1262,6 +1264,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6988686022964632045}
+  - {fileID: 1675377792523357007}
+  - {fileID: 265629361489193262}
   m_Father: {fileID: 6115949807777358221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8845873534456175360
@@ -1280,6 +1284,18 @@ MonoBehaviour:
   lastScene: -1
   deathCounter: {fileID: 8488204790038934043}
   pausePanel: {fileID: 3096649125584238418}
+--- !u!114 &7724755049139824845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2174523936388278476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 488ee3255c2fb49a58e3e6e5c9d2f17e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnsureDontDestOnLoad
 --- !u!1 &3096649125584238418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1960,7 +1976,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4316968468891360149}
-  m_Father: {fileID: 6115949807777358221}
+  m_Father: {fileID: 3307525336760440200}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8142283362802438200
 MonoBehaviour:
@@ -2553,8 +2569,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1675377792523357007}
-  - {fileID: 265629361489193262}
   - {fileID: 3307525336760440200}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
